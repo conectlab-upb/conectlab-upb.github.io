@@ -7,6 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/conectlab-simbol.svg">
 <link rel="alternate" hreflang="ro" href="https://conectlab-upb.github.io/">
 <link rel="alternate" hreflang="en" href="https://conectlab-upb.github.io/en/">
+<meta name="author" content="Florin-Ciprian Argatu, Felix-Constantin Adochiei">
+<meta name="copyright" content="© 2026 Florin-Ciprian Argatu, Felix-Constantin Adochiei – CC BY-NC-ND 4.0">
 <meta name="description" content="ConectLab EB104 – Laboratorul de Sisteme Conectate, UPB. IIoT pentru ingineria electrică și IoMT pentru monitorizare medicală. Conectăm echipamente. Conectăm oameni.">
 <style>
   :root{--bg:#0b1220;--bg2:#101a2e;--card:#14203a;--line:#22324f;--txt:#e8eef8;--mut:#9fb0c8;--acc:#14b8a6;--acc2:#ffb547;--acc3:#6aa8ff;--r:16px}
@@ -89,9 +91,30 @@
   .step p{color:var(--mut);font-size:.93rem}
   footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* --- fundal rețea de puncte + ultimele publicate --- */
+  html{background:var(--bg)}
+  body{background:transparent}
+  #retea{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  section{background:rgba(11,18,32,.55)}
+  section.alt{background:rgba(16,26,46,.62)}
+  footer{background:rgba(11,18,32,.8)}
+  .recent{margin:0 0 34px}
+  .recent .rh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .recent .rh span{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .rlist{display:grid;gap:14px}
+  .rc{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;transition:.2s;color:var(--txt)}
+  .rc:hover{border-color:rgba(20,184,166,.45);transform:translateY(-2px)}
+  .rc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--bg2)}
+  .rc time{font-size:.82rem;color:var(--mut)}
+  .rc h3{font-size:1.12rem;margin:4px 0 6px;line-height:1.3}
+  .rc p{color:var(--mut);font-size:.93rem}
+  .rc .code{margin-left:8px;font-size:.78rem;padding:1px 8px;vertical-align:middle}
+  @media(max-width:640px){.rc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<canvas id="retea" aria-hidden="true"></canvas>
 
 <nav>
   <div class="wrap">
@@ -213,6 +236,7 @@
     <p class="kicker">Realizări · ConectLab-0x</p>
     <h2>Proiecte: realizări concrete</h2>
     <p class="sub">Proiecte aplicate, documentate prin aplicații interactive și studii de caz tehnice, cu descrierea arhitecturii și a funcțiilor implementate.</p>
+    <div class="recent"><div class="rh"><span>Ultimele publicate</span></div><div class="rlist" data-recente="proiecte"></div></div>
     <div class="grid g3">
       <div class="card item proj">
         <span class="code o">ConectLab-01</span>
@@ -237,6 +261,7 @@
     <p class="kicker">Module de învățare · HA0x · CE0x · PX0x</p>
     <h2>Module: pașii de bază</h2>
     <p class="sub">Modulele te învață piesele de bază pe care se construiesc proiectele. Sunt comune tuturor disciplinelor și reprezintă pasul de start pentru lucrările de licență și disertație.</p>
+    <div class="recent"><div class="rh"><span>Ultimele publicate</span></div><div class="rlist" data-recente="module"></div></div>
     <h3 class="grp" style="margin:28px 0 14px;font-size:1.05rem;letter-spacing:.04em;color:#18bcf2">HA · Home Assistant</h3>
     <div class="grid g3">
       <div class="card item">
@@ -322,7 +347,54 @@
 </svg><b style="color:var(--txt)">ConectLab EB104</b> – Laboratorul de Sisteme Conectate<br>Universitatea Națională de Știință și Tehnologie POLITEHNICA București · Facultatea de Inginerie Electrică · sala EB104</div>
     <div>Aplicațiile rulează local în browser și nu transmit date.<br><a href="https://github.com/conectlab-upb">github.com/conectlab-upb</a></div>
   </div>
+<div id="licenta-cc-by-nc-nd" style="clear:both;margin:24px auto 0;padding:14px 12px 0;max-width:1100px;border-top:1px solid var(--line);font:12px/1.5 system-ui,Arial,sans-serif;color:var(--mut);text-align:center;opacity:.9">© 2026 Florin-Ciprian Argatu, Felix-Constantin Adochiei · ConectLab EB104 · UPB · Licență <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license" style="color:inherit">CC BY-NC-ND 4.0</a> · Utilizare necomercială, fără versiuni modificate, cu citarea autorului.</div>
 </footer>
 
+
+<script>
+/* Ultimele publicate: o linie nouă aici la fiecare material; pagina arată singură cele mai noi 3 pe secțiune. */
+var RECENTE = [{"s": "proiecte", "d": "2026-11-18", "cod": "ConectLab-02", "t": "Growatt SPF 5000 ES: backup și date locale", "p": "Ghid interactiv și raport din Călărași: tratarea nulului, bypass AAR și date live în Home Assistant. Realizator: Ghiulaiu Florin Daniel.", "img": "assets/recente/cl02.jpg", "alt": "Tabloul electric al instalației Growatt din Călărași", "href": "ConectLab-02-Growatt-UPS/"}, {"s": "proiecte", "d": "2026-11-15", "cod": "ConectLab-01", "t": "Sinotimer local, fără cloud", "p": "Timerul inteligent Sinotimer SVP-688W integrat în Home Assistant și controlat local, fără cloud-ul producătorului.", "img": "assets/recente/cl01.jpg", "alt": "Panoul Home Assistant al releului Sinotimer, cu valori măsurate local", "href": "https://conectlab-upb.github.io/ConectLab-01-Sinotimer-Local/"}, {"s": "module", "d": "2026-12-01T21:03", "cod": "PX02", "t": "Acces la distanță redundant cu Tailscale", "p": "Al doilea subnet router într-un container Proxmox, aprobarea rutei și testul de failover făcut de pe telefon.", "img": "assets/recente/px02.jpg", "alt": "Consola Proxmox VE cu containerul Tailscale", "href": "PX02/CONECTLAB_PX02_Tailscale_Router_Redundant_v1.0.html"}, {"s": "module", "d": "2026-12-01T20:19", "cod": "PX01", "t": "Instalarea Proxmox VE pe un mini-PC", "p": "Dintr-o instalare reală: stick, BIOS, IP fix, surse de actualizare fără abonament, upgrade în fundal și două probleme rezolvate.", "img": "assets/recente/px01.jpg", "alt": "Mini-PC-ul Dell deschis în timpul instalării", "href": "PX01/CONECTLAB_PX01_Instalare_Proxmox_VE_v1.0.html"}, {"s": "module", "d": "2026-11-23", "cod": "HA04", "t": "Citirea valorilor pe 32 de biți prin Modbus", "p": "Două registre de 16 biți citite deodată: cazul real al luxmetrului RS485 de la SIERA B, cu cadrul Modbus și calculator.", "img": "assets/recente/ha04.jpg", "alt": "Graficul iluminării citite corect pe 32 de biți", "href": "HA04/CONECTLAB_HA04_Citire_Modbus_32biti_v1.3.html"}];
+(function(){
+  var L='ro-RO';
+  document.querySelectorAll('[data-recente]').forEach(function(box){
+    var s=box.getAttribute('data-recente');
+    var v=RECENTE.filter(function(r){return r.s===s}).sort(function(a,b){return a.d<b.d?1:-1}).slice(0,3);
+    box.innerHTML=v.map(function(r){
+      var dt=new Date(r.d.length>10?r.d:r.d+'T12:00');
+      return '<a class="rc" href="'+r.href+'"><img src="'+r.img+'" alt="'+r.alt+'" loading="lazy" width="640" height="400">'+
+        '<div><time datetime="'+r.d.slice(0,10)+'">'+dt.toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})+'</time>'+
+        '<h3>'+r.t+'<span class="code o">'+r.cod+'</span></h3><p>'+r.p+'</p></div></a>';
+    }).join('');
+  });
+})();
+</script>
+
+<script>
+/* Fundal: rețea de puncte care se leagă (ConectLab). Fără biblioteci externe. */
+(function(){
+  var c=document.getElementById('retea'); if(!c||!c.getContext) return;
+  var x=c.getContext('2d'), W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2), run=true;
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D=140; /* distanța maximă de legătură, px */
+  function init(){
+    W=innerWidth; H=innerHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(110,Math.round(W*H/14000)); P=[];
+    for(var i=0;i<n;i++) P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.8,o:Math.random()<.18});
+  }
+  function frame(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var a=P[i];
+      if(!calm){a.x+=a.vx;a.y+=a.vy; if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;}
+      for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<D){x.strokeStyle='rgba(20,184,166,'+(0.30*(1-d/D))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    }
+    for(var k=0;k<P.length;k++){var p=P[k];x.fillStyle=p.o?'rgba(255,181,71,.55)':'rgba(106,200,190,.55)';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
+    if(run&&!calm) requestAnimationFrame(frame);
+  }
+  init(); frame();
+  addEventListener('resize',function(){init(); if(calm) frame();});
+  document.addEventListener('visibilitychange',function(){run=!document.hidden; if(run&&!calm) requestAnimationFrame(frame);});
+})();
+</script>
 </body>
 </html>
